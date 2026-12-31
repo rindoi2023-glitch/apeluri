@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ro"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self';script-src 'self' 'unsafe-inline';style-src 'self' 'unsafe-inline' https://fonts.googleapis.com;font-src https://fonts.gstatic.com;img-src 'self' data:;connect-src 'self';object-src 'none';base-uri 'none';form-action 'none'">
+<meta name="robots" content="noindex"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Apeluri"><meta name="theme-color" content="#ffffff" media="(prefers-color-scheme:light)"><meta name="theme-color" content="#121512" media="(prefers-color-scheme:dark)">
+<title>Apeluri</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#121512);--ink:light-dark(#12201a,#eef5f0);--mut:light-dark(#55655d,#a9b8b0);--line:light-dark(#dbe3de,#33403a);--key:light-dark(#f1f4ef,#1f2723);--go:light-dark(#007a4d,#17a06a);--goi:light-dark(#fff,#04140c);--no:light-dark(#c4281c,#ff7a6b);--soft:light-dark(#dff3e8,#143326)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.45 Figtree,'Hiragino Sans','Noto Sans JP',system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+main{max-width:560px;margin:auto;padding:14px 16px 96px}
+h1,h2,p,ul{margin:0;padding:0;list-style:none}h1{font-size:26px;line-height:1.15;font-weight:800;letter-spacing:-.01em}h2{font-size:18px;font-weight:800;margin:28px 0 10px}
+button,select,a.b{font:inherit;color:inherit;border:0;background:none;cursor:pointer;min-height:44px;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--go);outline-offset:2px}[hidden]{display:none!important}.m{color:var(--mut);font-size:15px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body><main>
+
+<style>
+header{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}
+.seg{display:flex;background:var(--key);border-radius:14px;padding:3px}.seg button{padding:6px 16px;border-radius:11px;font-weight:600;min-height:40px}.seg [aria-pressed=true]{background:var(--bg);box-shadow:0 1px 3px #0003}
+#lang{font-weight:600;font-size:16px;padding:0 10px;border-radius:12px;background:var(--key)}#lang option{background:var(--bg);color:var(--ink)}
+.k{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.k button{position:relative;display:grid;grid-template-rows:auto 1fr;gap:6px;justify-items:start;align-items:end;text-align:left;min-height:104px;padding:14px;border-radius:20px;background:var(--key);font-weight:800;font-size:19px;line-height:1.15;transition:transform .08s;user-select:none;-webkit-user-select:none}
+.k button:active{transform:scale(.96)}.k svg{width:28px;height:28px}
+.k .w{grid-column:1/-1}.k .go{background:var(--go);color:var(--goi);min-height:118px;font-size:27px}.k .go svg{width:36px;height:36px}
+.k .lo{min-height:58px;grid-template-rows:1fr;grid-template-columns:auto 1fr;align-items:center;font-size:17px}.k .lo svg{width:24px;height:24px}
+.k i{position:absolute;top:12px;right:14px;font-style:normal;font-weight:800;font-size:22px;font-variant-numeric:tabular-nums;opacity:.85}.k .no{color:var(--no)}
+.day{display:flex;gap:8px;align-items:center;margin-top:4px}.day button{text-decoration:underline;text-underline-offset:3px;font-weight:600;min-height:32px;padding:0}
+#warn{background:var(--soft);border-radius:14px;padding:12px 14px;margin-bottom:14px;font-weight:600}
+</style>
+<header><div class="seg" role="group"><button id="t1" aria-pressed="true"></button><button id="t2" aria-pressed="false"></button></div><select id="lang" aria-label="Limba / Language / 言語"><option value="ro">Română</option><option value="en">English</option><option value="ja">日本語</option></select></header>
+<p id="warn" hidden></p>
+<section id="log">
+<h1 id="q"></h1><p class="day m"><span id="sum"></span><button id="sw"></button></p>
+<div class="k" id="k1"></div>
+<h2 id="h2"></h2><p class="m" id="p2"></p>
+<div class="k" id="k2"></div>
+<h2 id="h3"></h2><ul id="list"></ul>
+</section>
+
+<style>
+#list li{display:grid;grid-template-columns:52px minmax(0,1fr) 44px;align-items:center;border-top:1px solid var(--line);font-variant-numeric:tabular-nums}#list select{width:100%;font-weight:600;padding:0;appearance:none;-webkit-appearance:none;font-size:16px}#list option{background:var(--bg);color:var(--ink)}#list button{font-size:22px;color:var(--mut)}
+.wk{display:flex;align-items:center;justify-content:space-between;gap:8px}.wk button{width:48px;height:48px;border-radius:14px;background:var(--key);font-size:22px;font-weight:800}.wk button:disabled{opacity:.35}
+.f{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}.f div{border-radius:18px;background:var(--key);padding:12px 14px}.f b{display:block;font-size:34px;line-height:1.1;font-weight:800;font-variant-numeric:tabular-nums}.f div:nth-child(2),.f div:nth-child(3){background:var(--soft)}.f small{font-size:14px;color:var(--mut)}
+.r{display:grid;grid-template-columns:minmax(0,9.4em) minmax(0,1fr);gap:10px;align-items:center;padding:5px 0;font-weight:600}.r div{display:flex;align-items:center;gap:8px;font-variant-numeric:tabular-nums}.r i{height:20px;border-radius:0 5px 5px 0;background:var(--go);flex:none}.r.x i{background:var(--no)}
+.act{display:grid;gap:10px;margin-top:24px}a.b,.act button{display:flex;align-items:center;justify-content:center;min-height:56px;border-radius:18px;font-weight:800;font-size:18px;text-decoration:none;background:var(--go);color:var(--goi)}.act button{background:var(--key);color:var(--ink)}
+#toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);display:flex;align-items:center;gap:14px;background:var(--ink);color:var(--bg);border-radius:18px;padding:8px 8px 8px 18px;font-weight:600;width:max-content;max-width:calc(100vw - 32px);z-index:5}#toast button{background:var(--bg);color:var(--ink);border-radius:12px;padding:6px 16px;font-weight:800;flex:none}
+</style>
+<section id="rep" hidden>
+<div class="wk"><button id="pw">‹</button><h1 id="wt" style="font-size:22px;text-align:center"></h1><button id="nw">›</button></div>
+<div class="f" id="f"></div><p class="m" id="none" style="margin-top:16px"></p>
+<div id="rs"><h2 id="h4"></h2><div id="why"></div><div id="mb"><h2 id="h5"></h2><div id="miss"></div></div></div>
+<div class="act"><a class="b" id="wa" target="_blank" rel="noopener"></a><button id="cp"></button><button id="csv"></button></div>
+</section>
+</main><div id="toast" role="status" hidden><span></span><button></button></div>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const L={ro:{t1:'Apel',t2:'Raport',q:'Cum s-a terminat apelul?',sum:(c,b)=>`${c} ${c===1?'apel':'apeluri'}, ${b} ${b===1?'programare':'programări'}`,today:'Azi',yest:'Ieri',toY:'Notează pentru ieri',toT:'Înapoi la azi',
+ ok:'S-a programat',price:'Prea scump',day:'Nu-i convine ziua',think:'Se mai gândește',miss:'Nu am răspuns',other:'Altceva',came:'A venit',nos:'Nu a venit',
+ h2:'Pacienți cu programare',p2:'Apasă când vine sau când nu mai apare.',h3:'Lista',none:'Încă nimic notat.',saved:'Notat',undo:'Anulează',del:'Șterge',calls:'Apeluri',booked:'Programați',cameN:'Veniți',ofc:'din apeluri',ofb:'dintre cei programați',h4:'De ce nu s-au programat',h5:'Apeluri fără răspuns, pe ore',wa:'Trimite raportul pe WhatsApp',cp:'Copiază raportul',csv:'Copiază toate datele',copied:'Copiat',nocopy:'Nu s-a putut copia',gone:'Șters',warn:'Telefonul nu lasă pagina să salveze. Notele se pierd când o închizi.',inst:'Întâi pune pagina pe ecranul telefonului, apoi folosește-o de acolo. iPhone: în Safari, butonul de partajare, apoi adăugarea pe ecranul principal. Android: în Chrome, meniul ⋮, apoi „Adaugă pe ecranul de pornire”.',loc:'ro-RO'},
+en:{t1:'Call',t2:'Report',q:'How did the call end?',sum:(c,b)=>`${c} ${c===1?'call':'calls'}, ${b} booked`,today:'Today',yest:'Yesterday',toY:'Log for yesterday',toT:'Back to today',
+ ok:'Booked',price:'Too expensive',day:"Day doesn't suit",think:'Still thinking',miss:'Missed call',other:'Other',came:'Came',nos:"Didn't come",
+ h2:'Patients with a booking',p2:"Tap when they arrive or when they don't show up.",h3:'List',none:'Nothing logged yet.',saved:'Logged',undo:'Undo',del:'Delete',calls:'Calls',booked:'Booked',cameN:'Came',ofc:'of calls',ofb:'of booked',h4:"Why they didn't book",h5:'Missed calls by hour',wa:'Send the report on WhatsApp',cp:'Copy the report',csv:'Copy all the data',copied:'Copied',nocopy:"Couldn't copy",gone:'Deleted',warn:"This phone won't let the page save. The log is lost when you close it.",inst:'First put this page on your home screen, then use it from there. iPhone: in Safari, the share button, then Add to Home Screen. Android: in Chrome, the ⋮ menu, then Add to Home screen.',loc:'en-GB'},
+ja:{t1:'電話',t2:'レポート',q:'電話はどう終わった?',sum:(c,b)=>`電話${c}件、予約${b}件`,today:'今日',yest:'昨日',toY:'昨日の分をつける',toT:'今日に戻る',
+ ok:'予約した',price:'値段が高い',day:'日が合わない',think:'考え中',miss:'出られなかった',other:'その他',came:'来た',nos:'来なかった',
+ h2:'予約の患者さん',p2:'来たとき、来なかったときに押す。',h3:'一覧',none:'まだ記録なし。',saved:'記録した',undo:'取り消す',del:'消す',calls:'電話',booked:'予約',cameN:'来院',ofc:'電話のうち',ofb:'予約のうち',h4:'予約にならなかった理由',h5:'出られなかった電話の時間',wa:'WhatsAppでレポートを送る',cp:'レポートをコピー',csv:'全部のデータをコピー',copied:'コピーした',nocopy:'コピーできなかった',gone:'消した',warn:'このスマホでは保存できない設定になってる。閉じると記録が消える。',inst:'先にホーム画面に追加してから、そのアイコンで使う。iPhoneはSafariの共有ボタン、AndroidはChromeの︙メニューから。',loc:'ja-JP'}};
+const CALL=['ok','price','day','think','miss','other'],VIS=['came','nos'],ALL=[...CALL,...VIS];
+const S=(p)=>`<svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+const IC={ok:S('<rect x="3" y="5" width="22" height="20" rx="4"/><path d="M3 11h22M9 2.5v5M19 2.5v5M9.5 18l3 3 6-6"/>'),price:S('<path d="M4 13V5a1 1 0 0 1 1-1h8l11 11-9 9z"/><circle cx="9.5" cy="9.5" r="1.2" fill="currentColor"/>'),day:S('<rect x="3" y="5" width="22" height="20" rx="4"/><path d="M3 11h22M9 2.5v5M19 2.5v5M11 15l6 6M17 15l-6 6"/>'),think:S('<circle cx="14" cy="14" r="11"/><path d="M14 8v6l4 3"/>'),miss:S('<path d="M4 20c5-7 15-7 20 0l-3 3-4-2v-3a10 10 0 0 0-6 0v3l-4 2z"/><path d="M9 4l5 5 5-5"/>'),other:S('<path d="M6 14h.01M14 14h.01M22 14h.01" stroke-width="4.5"/>'),came:S('<circle cx="14" cy="8" r="5"/><path d="M4 25c1-7 5-9 10-9 2 0 3.700.3 5 1M18 22l2.500 2.500L25 20"/>'),nos:S('<circle cx="14" cy="8" r="5"/><path d="M4 25c1-7 5-9 10-9 1.500 0 3 .2 4 .7M19 20l5 5M24 20l-5 5"/>')};
+const KEY='apeluri-v1';let mem=[],bad=false,lg='ro',tab=1,yest=false,week=0,tt=0;
+const load=()=>{try{const v=JSON.parse(localStorage.getItem(KEY)||'[]');if(Array.isArray(v))mem=v.filter(e=>e&&typeof e.t==='number'&&ALL.includes(e.k)&&typeof e.id==='string')}catch{bad=true}};
+const put=()=>{try{localStorage.setItem(KEY,JSON.stringify(mem));bad=false}catch{bad=true}};
+const edit=f=>{if(!bad)load();mem=f(mem);put();draw()};
+try{const v=localStorage.getItem('apeluri-lang');if(L[v])lg=v}catch{}load();
+const day0=(n=0)=>{const d=new Date;d.setHours(0,0,0,0);d.setDate(d.getDate()+n);return d},mon=w=>{const d=day0();d.setDate(d.getDate()-(d.getDay()+6)%7+w*7);return d},plus=(d,n)=>{const e=new Date(d);e.setDate(e.getDate()+n);return e};
+const inside=(a,b)=>mem.filter(e=>e.t>=+a&&e.t<+b),cnt=l=>Object.fromEntries(ALL.map(k=>[k,l.filter(e=>e.k===k).length])),calls=c=>CALL.reduce((s,k)=>s+c[k],0),pc=(a,b)=>b?Math.round(a/b*100)+'%':'–';
+const hm=t=>{const d=new Date(t);return d.getHours()+':'+String(d.getMinutes()).padStart(2,'0')};
+const span=(w,l)=>{const a=mon(w),b=plus(a,6),f=d=>d.toLocaleDateString(l,{day:'numeric',month:'short'});return f(a)+' – '+f(b)};
+function toast(t,fn){const e=$('toast');e.firstChild.textContent=t;const b=e.lastChild;b.hidden=!fn;b.textContent=L[lg].undo;b.onclick=()=>{fn();e.hidden=true};e.hidden=false;clearTimeout(tt);tt=setTimeout(()=>e.hidden=true,fn?6000:2500)}
+function mark(k){const id=Date.now().toString(36)+Math.random().toString(36).slice(2,6),d=new Date;if(yest)d.setDate(d.getDate()-1);try{navigator.vibrate?.(18)}catch{}edit(m=>[...m,{id,t:+d,k}]);toast(L[lg].saved+': '+L[lg][k],()=>edit(m=>m.filter(e=>e.id!==id)))}
+const bt=(k,c)=>`<button type="button" data-k="${k}" class="${c}">${IC[k]}<span></span><i></i></button>`;
+$('k1').innerHTML=bt('ok','w go')+bt('price','')+bt('day','')+bt('think','')+bt('miss','no')+bt('other','w lo');$('k2').innerHTML=bt('came','lo')+bt('nos','lo');
+document.querySelectorAll('.k').forEach(g=>g.onclick=e=>{const b=e.target.closest('button');if(b)mark(b.dataset.k)});
+function report(w){const a=mon(w),c=cnt(inside(a,plus(a,7))),n=calls(c),A=k=>[L.ro[k],L.en[k],L.ja[k]].join(' / ');return['Raport apeluri / Call report / 電話レポート',span(w,'ro-RO')+' ('+span(w,'ja-JP')+')','',`${A('calls')}: ${n}`,`${A('ok')}: ${c.ok} (${pc(c.ok,n)})`,...CALL.slice(1).map(k=>`${A(k)}: ${c[k]}`),'',`${A('came')}: ${c.came}`,`${A('nos')}: ${c.nos}`].join('\n')}
+const bars=(id,rows,cls)=>{const mx=Math.max(1,...rows.map(r=>r[1]));$(id).innerHTML=rows.map(([n,v,x])=>`<div class="r ${x||cls||''}"><span>${n}</span><div><i style="width:calc((100% - 40px)*${(v/mx).toFixed(3)})"></i>${v}</div></div>`).join('')};
+function draw(){const T=L[lg];document.documentElement.lang=lg;$('lang').value=lg;for(const k of['t1','t2','q','h2','p2','h3','h4','h5','wa','cp','csv'])$(k).textContent=T[k];
+ $('t1').setAttribute('aria-pressed',tab===1);$('t2').setAttribute('aria-pressed',tab===2);$('log').hidden=tab!==1;$('rep').hidden=tab!==2;const app=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;$('warn').hidden=!bad&&app;$('warn').textContent=bad?T.warn:T.inst;
+ const a=day0(yest?-1:0),l=inside(a,plus(a,1)),c=cnt(l);$('sum').textContent=(yest?T.yest:T.today)+': '+T.sum(calls(c),c.ok);$('sw').textContent=yest?T.toT:T.toY;
+ document.querySelectorAll('.k button').forEach(b=>{b.children[1].textContent=T[b.dataset.k];b.lastChild.textContent=c[b.dataset.k]||''});
+ const u=$('list');u.innerHTML=l.length?'':`<li class="m" style="display:block;padding:12px 0">${T.none}</li>`;[...l].sort((x,y)=>y.t-x.t).forEach(e=>{const li=document.createElement('li');li.innerHTML=`<span class="m">${hm(e.t)}</span><select aria-label="${T.h3}">${ALL.map(k=>`<option value="${k}"${k===e.k?' selected':''}>${T[k]}</option>`).join('')}</select><button type="button" aria-label="${T.del}">×</button>`;
+  li.children[1].onchange=v=>edit(m=>m.map(z=>z.id===e.id?{...z,k:v.target.value}:z));li.children[2].onclick=()=>{edit(m=>m.filter(z=>z.id!==e.id));toast(T.gone,()=>edit(m=>[...m,e]))};u.append(li)});
+ if(tab===2){const s=mon(week),w=inside(s,plus(s,7)),d=cnt(w),n=calls(d);$('wt').textContent=span(week,T.loc);$('nw').disabled=week>=0;$('pw').disabled=!mem.some(e=>e.t<+s);
+  $('f').innerHTML=[[T.calls,n,''],[T.booked,d.ok,`${pc(d.ok,n)} ${T.ofc}`],[T.cameN,d.came,`${pc(d.came,d.came+d.nos)} ${T.ofb}`]].map(([x,v,y])=>`<div><span>${x}</span><b>${v}</b><small>${y}</small></div>`).join('');
+  $('none').textContent=w.length?'':T.none;$('rs').hidden=!n;bars('why',CALL.slice(1).map(k=>[T[k],d[k],k==='miss'?'x':'']).sort((x,y)=>y[1]-x[1]));
+  const h={};w.filter(e=>e.k==='miss').forEach(e=>{const q=new Date(e.t).getHours();h[q]=(h[q]||0)+1});$('mb').hidden=!d.miss;bars('miss',Object.entries(h).sort((x,y)=>x[0]-y[0]).map(([q,v])=>[`${q}:00–${+q+1}:00`,v]),'x');
+  $('wa').href='https://wa.me/?text='+encodeURIComponent(report(week))}}
+$('t1').onclick=()=>{tab=1;draw()};$('t2').onclick=()=>{tab=2;week=0;draw()};$('lang').onchange=e=>{$('toast').hidden=true;lg=e.target.value;try{localStorage.setItem('apeluri-lang',lg)}catch{}draw()};
+$('sw').onclick=()=>{yest=!yest;draw()};$('pw').onclick=()=>{week--;draw()};$('nw').onclick=()=>{week++;draw()};
+const copy=async t=>{try{await navigator.clipboard.writeText(t);toast(L[lg].copied)}catch{toast(L[lg].nocopy)}};
+$('cp').onclick=()=>copy(report(week));$('csv').onclick=()=>copy(['data\tora\tro\ten\tja',...[...mem].sort((x,y)=>x.t-y.t).map(e=>{const d=new Date(e.t);return[d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'),hm(e.t),L.ro[e.k],L.en[e.k],L.ja[e.k]].join('\t')})].join('\n'));
+let cur=+day0();const tick=()=>{if(+day0()!==cur){cur=+day0();yest=false}draw()};document.addEventListener('visibilitychange',()=>{if(!document.hidden){if(!bad)load();tick()}});addEventListener('storage',e=>{if(e.key===KEY){load();draw()}});setInterval(()=>{if(+day0()!==cur)tick()},30000);
+put();draw();navigator.storage?.persist?.().catch(()=>{});if('serviceWorker'in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
+</script></body></html>
